@@ -10,8 +10,11 @@ const MAX_SIZE = 100
 //mínima cantidad de cuadros por lado
 const MIN_SIZE = 1
 
-//color que pinta el mouse
-const PAINT_COLOR = 'red'
+//máximo valor de cada canal rgb
+const MAX_COLOR_VALUE = 255
+
+//mínimo valor de cada canal rgb
+const MIN_COLOR_VALUE = 0
 
 //constantes del DOM
 const container = document.querySelector('#container')
@@ -33,10 +36,23 @@ function createGrid(size) {
     }
 }
 
+//función que nos da un número random en un rango (investigada)
+function getRandomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min
+}
+
+//crear colores al azar con números random rgb
+function getRandomColor() {
+    const red = getRandomNumber(MIN_COLOR_VALUE, MAX_COLOR_VALUE)
+    const green = getRandomNumber(MIN_COLOR_VALUE, MAX_COLOR_VALUE)
+    const blue = getRandomNumber(MIN_COLOR_VALUE, MAX_COLOR_VALUE)
+    return `rgb(${red}, ${green}, ${blue})`
+}
+
 //listener en el contenedor para abarcar todos los cuadros sin importar la cantidad que contenga
 container.addEventListener('mouseover', (e) => {
     if (e.target.classList.contains('square')) {
-        e.target.style.backgroundColor = PAINT_COLOR
+        e.target.style.backgroundColor = getRandomColor()
     }
 })
 
